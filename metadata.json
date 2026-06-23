@@ -1,0 +1,6 @@
+{
+  "name": "SIKETAGI Sangihe",
+  "description": "SIKETAGI - Sistem Informasi Keberagaman, Statistik, dan Peta Digital di Kabupaten Kepulauan Sangihe. Menampilkan data spasial GIS rumah ibadah, sebaran sekolah keagamaan, indeks kerukunan adat nusa utara, dan portal berita terpadu kementerian agama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Demografi - ReligiEdu Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 231, 235, 1);
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .chart-container { height: 250px; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#241a00",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-variant": "#e1e3e4",
+                      "secondary": "#2c694e",
+                      "outline": "#70787c",
+                      "on-primary-fixed": "#001f28",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "secondary-fixed": "#b1f0ce",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#9acee1",
+                      "background": "#f8f9fa",
+                      "tertiary": "#735c00",
+                      "on-primary-container": "#87bbce",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-tint": "#306576",
+                      "primary": "#003441",
+                      "primary-container": "#0f4c5c",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#114d5d",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#4f3e00",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-tertiary-fixed-variant": "#574500",
+                      "on-surface": "#191c1d",
+                      "inverse-on-surface": "#f0f1f2",
+                      "primary-fixed": "#b6ebfe",
+                      "surface-bright": "#f8f9fa",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1d",
+                      "on-surface-variant": "#40484b",
+                      "inverse-surface": "#2e3132",
+                      "on-secondary-fixed": "#002114",
+                      "on-secondary-fixed-variant": "#0e5138",
+                      "tertiary-fixed": "#ffe088",
+                      "tertiary-fixed-dim": "#e9c349",
+                      "secondary-fixed-dim": "#95d4b3",
+                      "tertiary-container": "#cca730",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#aeeecb",
+                      "surface-dim": "#d9dadb",
+                      "primary-fixed-dim": "#9acee1",
+                      "outline-variant": "#c0c8cb",
+                      "on-secondary-container": "#316e52",
+                      "surface": "#f8f9fa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "0.5rem",
+                      "stack-md": "1rem",
+                      "margin-desktop": "2.5rem",
+                      "margin-mobile": "1rem",
+                      "container-max": "1280px",
+                      "gutter": "1.5rem",
+                      "stack-lg": "2rem"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-sm flex justify-between items-center px-margin-desktop h-16 max-w-container-max mx-auto left-0 right-0 border-b border-outline-variant">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary">ReligiEdu Portal</span>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors font-label-md text-label-md" href="#">Services</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors font-label-md text-label-md" href="#">News</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold font-label-md text-label-md" href="#">Statistics</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors font-label-md text-label-md" href="#">Map</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-lg mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm p-0 w-48" placeholder="Cari data..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-all scale-95 active:opacity-80">Login</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Header & Controls -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Dashboard Demografi</h1>
+<p class="text-on-surface-variant font-body-md text-body-md mt-1">Laporan komprehensif populasi, pekerjaan, dan pendidikan keagamaan.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="flex items-center gap-2 bg-white border border-outline-variant text-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg">description</span>
+                Export Excel
+            </button>
+<button class="flex items-center gap-2 bg-secondary text-on-secondary px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+                Export PDF
+            </button>
+</div>
+</header>
+<!-- Key Metrics (Top Row Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-stack-lg">
+<div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-primary hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Total Jemaat</p>
+<h3 class="font-headline-lg text-headline-lg text-primary mt-2">1,250,480</h3>
+</div>
+<span class="material-symbols-outlined bg-primary-fixed text-primary p-3 rounded-full">groups</span>
+</div>
+<p class="text-secondary font-label-sm text-label-sm mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                +3.2% dari tahun lalu
+            </p>
+</div>
+<div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-error hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Pekerjaan Rentan</p>
+<h3 class="font-headline-lg text-headline-lg text-error mt-2">12.5%</h3>
+</div>
+<span class="material-symbols-outlined bg-error-container text-on-error-container p-3 rounded-full">warning</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-4">Sektor informal &amp; buruh harian</p>
+</div>
+<div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-secondary hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Rasio Jenis Kelamin</p>
+<div class="flex items-end gap-2 mt-2">
+<h3 class="font-headline-lg text-headline-lg text-secondary">48%</h3>
+<span class="text-label-sm mb-1">L</span>
+<span class="text-headline-lg text-on-surface-variant">/</span>
+<h3 class="font-headline-lg text-headline-lg text-tertiary">52%</h3>
+<span class="text-label-sm mb-1">P</span>
+</div>
+</div>
+<span class="material-symbols-outlined bg-secondary-fixed text-secondary p-3 rounded-full">wc</span>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-4">Distribusi jemaat aktif</p>
+</div>
+</div>
+<!-- First Charts Section: Age & Employment -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+<!-- Age Distribution -->
+<div class="glass-card p-6 rounded-xl">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6">Distribusi Usia</h4>
+<div class="chart-container">
+<canvas id="ageChart"></canvas>
+</div>
+</div>
+<!-- Employment Distribution -->
+<div class="glass-card p-6 rounded-xl">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6">Distribusi Pekerjaan</h4>
+<div class="chart-container">
+<canvas id="employmentChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Second Charts Section: Education & Gender Comparison -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-stack-lg">
+<!-- Detailed Education Pie/Donut -->
+<div class="glass-card p-6 rounded-xl">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6">Level Pendidikan</h4>
+<div class="chart-container">
+<canvas id="educationChart"></canvas>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2 text-label-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#003441]"></div> Dasar (35%)</div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#2c694e]"></div> Menengah (40%)</div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#735c00]"></div> Tinggi (15%)</div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#cca730]"></div> Non-Formal (10%)</div>
+</div>
+</div>
+<!-- Gender Comparison by Religion -->
+<div class="lg:col-span-2 glass-card p-6 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm text-primary">Perbandingan Jenis Kelamin</h4>
+<div class="flex gap-4 text-label-sm">
+<span class="flex items-center gap-1"><div class="w-3 h-3 rounded bg-secondary"></div> Laki-laki</span>
+<span class="flex items-center gap-1"><div class="w-3 h-3 rounded bg-tertiary"></div> Perempuan</span>
+</div>
+</div>
+<div class="chart-container">
+<canvas id="genderComparisonChart"></canvas>
+</div>
+</div>
+</div>
+<!-- Detailed Statistics Table -->
+<div class="glass-card rounded-xl overflow-hidden mb-stack-lg">
+<div class="p-6 border-b border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<h4 class="font-headline-sm text-headline-sm text-primary">Statistik Berdasarkan Wilayah</h4>
+<div class="flex gap-2 w-full md:w-auto">
+<input class="bg-surface-container border-none rounded-lg text-label-md focus:ring-primary px-4 py-2 w-full md:w-64" placeholder="Filter wilayah..." type="text"/>
+<button class="bg-surface-container p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase">Wilayah</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase">Total Jemaat</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase">Pekerjaan Rentan</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase">Sekolah</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase">Kapasitas</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">Jakarta Pusat</td>
+<td class="px-6 py-4 font-body-md text-body-md">245,120</td>
+<td class="px-6 py-4 font-body-md text-body-md">
+<span class="flex items-center gap-2">10.2% <div class="w-2 h-2 rounded-full bg-secondary"></div></span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">450</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1.5 rounded-lg transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">Jakarta Selatan</td>
+<td class="px-6 py-4 font-body-md text-body-md">312,850</td>
+<td class="px-6 py-4 font-body-md text-body-md">
+<span class="flex items-center gap-2">8.5% <div class="w-2 h-2 rounded-full bg-secondary"></div></span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">620</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1.5 rounded-lg transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">Jakarta Timur</td>
+<td class="px-6 py-4 font-body-md text-body-md">415,600</td>
+<td class="px-6 py-4 font-body-md text-body-md">
+<span class="flex items-center gap-2">15.8% <div class="w-2 h-2 rounded-full bg-error"></div></span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">580</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1.5 rounded-lg transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-semibold">Jakarta Barat</td>
+<td class="px-6 py-4 font-body-md text-body-md">276,910</td>
+<td class="px-6 py-4 font-body-md text-body-md">
+<span class="flex items-center gap-2">14.1% <div class="w-2 h-2 rounded-full bg-error"></div></span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">410</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1.5 rounded-lg transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low flex justify-between items-center">
+<span class="text-label-md text-on-surface-variant">Menampilkan 1-4 dari 15 wilayah</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-white transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-white transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-white transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop mt-auto bg-primary text-on-primary">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-lg">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary">ReligiEdu Portal</span>
+<p class="font-body-sm text-body-sm text-on-primary/80 mt-2">© 2025 Religious &amp; Educational Services Portal. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-6">
+<a class="text-on-primary/80 hover:text-secondary-fixed transition-colors font-label-sm text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-primary/80 hover:text-secondary-fixed transition-colors font-label-sm text-label-sm" href="#">Terms of Service</a>
+<a class="text-on-primary/80 hover:text-secondary-fixed transition-colors font-label-sm text-label-sm" href="#">Contact Us</a>
+<a class="text-on-primary/80 hover:text-secondary-fixed transition-colors font-label-sm text-label-sm" href="#">Sitemap</a>
+</div>
+</div>
+</footer>
+<script>
+    // Common configurations
+    const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: { grid: { color: '#e5e7eb', drawBorder: false } },
+            x: { grid: { display: false } }
+        }
+    };
+
+    // Age Distribution Chart (Area Chart)
+    const ageCtx = document.getElementById('ageChart').getContext('2d');
+    new Chart(ageCtx, {
+        type: 'line',
+        data: {
+            labels: ['0-14 (Anak)', '15-24 (Pemuda)', '25-59 (Produktif)', '60+ (Lansia)'],
+            datasets: [{
+                label: 'Jumlah Penduduk',
+                data: [350000, 280000, 520000, 100480],
+                backgroundColor: 'rgba(0, 52, 65, 0.1)',
+                borderColor: '#003441',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#003441'
+            }]
+        },
+        options: chartOptions
+    });
+
+    // Employment Distribution Chart (Horizontal Bar)
+    const empCtx = document.getElementById('employmentChart').getContext('2d');
+    new Chart(empCtx, {
+        type: 'bar',
+        data: {
+            labels: ['PNS/TNI/POLRI', 'Pegawai Swasta', 'Wiraswasta', 'Pekerjaan Rentan*', 'Lainnya'],
+            datasets: [{
+                data: [15, 35, 25, 12.5, 12.5],
+                backgroundColor: ['#003441', '#003441', '#003441', '#ba1a1a', '#003441'],
+                borderRadius: 4
+            }]
+        },
+        options: {
+            ...chartOptions,
+            indexAxis: 'y',
+            scales: {
+                x: { beginAtZero: true, max: 50, title: { display: true, text: 'Persentase (%)' } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Detailed Education Chart
+    const eduCtx = document.getElementById('educationChart').getContext('2d');
+    new Chart(eduCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Dasar', 'Menengah', 'Tinggi', 'Non-Formal'],
+            datasets: [{
+                data: [35, 40, 15, 10],
+                backgroundColor: ['#003441', '#2c694e', '#735c00', '#cca730'],
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Gender Comparison Chart (Grouped Bar)
+    const genderCtx = document.getElementById('genderComparisonChart').getContext('2d');
+    new Chart(genderCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Khonghucu'],
+            datasets: [
+                {
+                    label: 'Laki-laki',
+                    data: [420000, 72000, 58000, 38000, 19000, 4000],
+                    backgroundColor: '#2c694e',
+                    borderRadius: 2
+                },
+                {
+                    label: 'Perempuan',
+                    data: [450000, 78000, 62000, 42000, 21000, 4200],
+                    backgroundColor: '#735c00',
+                    borderRadius: 2
+                }
+            ]
+        },
+        options: {
+            ...chartOptions,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { stacked: false },
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+</body></html>
